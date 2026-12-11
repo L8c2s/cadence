@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { BackupModal } from './components/BackupModal';
 import { GroupsConfigView } from './components/GroupsConfigView';
 import { MainQueueView } from './components/MainQueueView';
+import { OnboardingTour } from './components/OnboardingTour';
 import { QuickAddModal } from './components/QuickAddModal';
 import {
   buildUnifiedQueueItems,
@@ -14,6 +15,15 @@ import {
 import { AppDataSnapshot, AppView, GroupColorKey, ItemGroup, ListItem } from './types';
 
 const STORAGE_KEY = 'cadence.lists.v1';
+const TUTORIAL_SEEN_KEY = 'cadence.tutorial.v1.seen';
+
+function loadTutorialSeen(): boolean {
+  try {
+    return localStorage.getItem(TUTORIAL_SEEN_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
 
 function createId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -48,6 +58,17 @@ export default function App() {
   );
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [isBackupOpen, setIsBackupOpen] = useState(false);
+  const [isTourOpen, setIsTourOpen] = useState<boolean>(() => !loadTutorialSeen());
+
+  const handleCloseTour = () => {
+    try {
+      localStorage.setItem(TUTORIAL_SEEN_KEY, 'true');
+    } catch {
+      // Ignore storage errors in private mode
+    }
+    setIsTourOpen(false);
+    setActiveView('queue');
+  };
 
   useEffect(() => {
     try {
@@ -436,6 +457,20 @@ export default function App() {
           setSnapshot({ version: 1, groups: [], items: [] });
           setSelectedGroupId(null);
         }}
+        onReplayTour={() => setIsTourOpen(true)}
+      />
+
+      <OnboardingTour
+        isOpen={isTourOpen}
+        currentView={activeView}
+        onNavigateView={(view) => {
+          if (view === 'groups' && !selectedGroupId && sortedGroups[0]) {
+            setSelectedGroupId(sortedGroups[0].id);
+          }
+          setActiveView(view);
+        }}
+        onFinish={handleCloseTour}
+        onSkip={handleCloseTour}
       />
     </div>
   );

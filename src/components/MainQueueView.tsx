@@ -314,6 +314,7 @@ export function MainQueueView({
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       draggable={activeEntries.length > 1}
                       data-queue-item-id={topEntry.item.id}
+                      data-tour="top-queue-item"
                       onDragStart={(e) =>
                         handleDragStart(e as unknown as DragEvent<HTMLElement>, topEntry.item.id)
                       }
@@ -324,7 +325,7 @@ export function MainQueueView({
                         handleDrop(e as unknown as DragEvent<HTMLElement>, topEntry.item.id)
                       }
                       onDragEnd={handleDragEnd}
-                      className={`group relative rounded-xl border bg-white p-6 shadow-sm transition-colors sm:p-7 ${
+                      className={`group relative rounded-xl border bg-white p-4 shadow-sm transition-colors sm:p-7 ${
                         dropTarget?.id === topEntry.item.id
                           ? 'border-blue-500 ring-2 ring-blue-600/15'
                           : 'border-slate-300 hover:border-slate-400'
@@ -335,6 +336,7 @@ export function MainQueueView({
                           {activeEntries.length > 1 && (
                             <button
                               type="button"
+                              data-tour="drag-handle-sample"
                               onPointerDown={(e) =>
                                 handleTouchHandlePointerDown(e, topEntry.item.id)
                               }
@@ -376,6 +378,7 @@ export function MainQueueView({
                         className="flex w-full items-start gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
                       >
                         <span
+                          data-tour="complete-checkbox-sample"
                           className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 transition-colors ${
                             completingId === topEntry.item.id
                               ? 'border-blue-700 bg-blue-700 text-white'

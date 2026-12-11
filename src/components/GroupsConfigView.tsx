@@ -157,6 +157,7 @@ export function GroupsConfigView({
             </span>
             <button
               type="button"
+              data-tour="new-group-btn"
               onClick={() => setIsCreatingGroup((prev) => !prev)}
               className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 whitespace-nowrap shrink-0"
             >
@@ -418,7 +419,10 @@ export function GroupsConfigView({
                 </div>
 
                 {/* Color Switcher Bar (Re-sorts group by color) */}
-                <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                <div
+                  data-tour="group-color-picker"
+                  className="mt-3.5 flex flex-wrap items-center gap-2.5"
+                >
                   <span className="text-xs font-medium text-slate-500">Cor do grupo:</span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {ORDERED_COLOR_KEYS.map((colorKey) => {
@@ -449,6 +453,7 @@ export function GroupsConfigView({
 
               {/* Add Item Input */}
               <form
+                data-tour="add-item-in-group"
                 onSubmit={handleCreateItemSubmit}
                 className="border-b border-slate-200 bg-slate-50/50 px-4 py-3.5 sm:px-6"
               >
@@ -552,6 +557,7 @@ export function GroupsConfigView({
                               <button
                                 type="button"
                                 role="switch"
+                                data-tour={idx === 0 ? 'item-visibility-toggle' : undefined}
                                 aria-checked={item.visible}
                                 onClick={() => onToggleItemVisibility(item.id)}
                                 aria-label={

@@ -1,5 +1,5 @@
 import { ChangeEvent, useRef, useState } from 'react';
-import { Download, RotateCcw, Trash2, Upload, X } from 'lucide-react';
+import { Download, HelpCircle, RotateCcw, Trash2, Upload, X } from 'lucide-react';
 import { AppDataSnapshot } from '../types';
 
 interface BackupModalProps {
@@ -9,6 +9,7 @@ interface BackupModalProps {
   onImportSnapshot: (snapshot: AppDataSnapshot) => void;
   onRestoreDemo: () => void;
   onClearAll: () => void;
+  onReplayTour: () => void;
 }
 
 export function BackupModal({
@@ -18,6 +19,7 @@ export function BackupModal({
   onImportSnapshot,
   onRestoreDemo,
   onClearAll,
+  onReplayTour,
 }: BackupModalProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [statusMessage, setStatusMessage] = useState<{
@@ -101,6 +103,18 @@ export function BackupModal({
         </div>
 
         <div className="mt-5 space-y-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onReplayTour();
+            }}
+            className="flex w-full items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50"
+          >
+            <HelpCircle className="h-4 w-4 text-blue-700" />
+            <span>Rever tutorial de uso</span>
+          </button>
+
           <button
             type="button"
             onClick={handleExport}
