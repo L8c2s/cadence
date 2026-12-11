@@ -1,20 +1,86 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/486177aa-0893-4361-88d4-35e2ad9eed7d
-
-## Run Locally
-
-**Prerequisites:**  Node.js
+# Cadence
 
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Organize tarefas e itens em **grupos ordenados por cor**, escolha exatamente o que fica visível em cada grupo e avance por uma **fila única e focada** onde o próximo item aparece em destaque no topo.
+
+
+---
+
+
+## Como funciona
+
+
+- **Grupos ordenados por cor** — Crie grupos nomeados e atribua uma das 8 cores disponíveis. Os grupos são mantidos ordenados automaticamente pelo espectro de cores.
+
+- **Filtro de visibilidade por grupo** — Ao selecionar um grupo na aba **Grupos**, todos os seus itens aparecem no mesmo tamanho para configuração, permitindo alternar rapidamente entre **Visível** e **Oculto** na fila principal.
+
+- **Fila Principal unificada** — Reúne todos os itens marcados como visíveis em uma única lista. Apenas aqui o primeiro item da fila aparece maior para manter o foco no que vem agora.
+
+- **Avanço automático ao concluir** — Ao clicar para marcar o item do topo como concluído, ele vai para a lista de concluídos e o próximo item assume imediatamente o destaque no topo.
+
+- **Reordenação por arrastar e soltar** — Arraste qualquer item ativo na **Fila Principal** (inclusive o item maior do topo) para ajustar a ordem como preferir, ou clique em **Ordenar por cor** para restaurar a ordem dos grupos.
+
+- **Salvamento local e backup JSON** — Tudo fica salvo automaticamente no navegador (`localStorage`), com opção de exportar e importar arquivos `.json` na janela **Backup**.
+
+
+---
+
+
+## Publicando no GitHub Pages
+
+
+Este repositório já inclui o workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) configurado para build estático no Vite (`base: './'`).
+
+
+1. Envie este projeto para o seu repositório no GitHub (branch `main`).
+
+2. No GitHub, acesse **Settings → Pages**.
+
+3. Em **Build and deployment → Source**, selecione **GitHub Actions**.
+
+4. Aguarde a execução do workflow **Deploy to GitHub Pages** — o link ao vivo aparecerá na própria página de configuração e na aba **Actions**.
+
+
+---
+
+
+## Rodando localmente
+
+
+```bash
+
+# Instalar dependências
+
+npm install
+
+
+# Iniciar servidor de desenvolvimento
+
+npm run dev
+
+
+# Gerar build de produção (pasta dist/)
+
+npm run build
+
+```
+
+
+---
+
+
+## Tecnologias
+
+
+- **React 19** + **TypeScript**
+
+- **Vite**
+
+- **Tailwind CSS v4**
+
+- **Motion** (animações de transição)
+
+- **Lucide React** (ícones)
+
+
+
