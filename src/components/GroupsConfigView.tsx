@@ -311,19 +311,19 @@ export function GroupsConfigView({
                           e.preventDefault();
                           saveGroupName(activeGroup.id);
                         }}
-                        className="flex items-center gap-2"
+                        className="flex min-w-0 flex-1 items-center gap-2"
                       >
                         <input
                           type="text"
                           value={editGroupName}
                           onChange={(e) => setEditGroupName(e.target.value)}
                           autoFocus
-                          className="rounded-md border border-slate-300 px-2.5 py-1 text-base font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
+                          className="min-w-0 flex-1 rounded-md border border-slate-300 px-2.5 py-1 text-base font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
                         />
                         <button
                           type="submit"
                           aria-label="Salvar nome do grupo"
-                          className="rounded-md bg-slate-900 p-1.5 text-white hover:bg-slate-800"
+                          className="shrink-0 rounded-md bg-slate-900 p-1.5 text-white hover:bg-slate-800"
                         >
                           <Check className="h-4 w-4" />
                         </button>
@@ -331,7 +331,7 @@ export function GroupsConfigView({
                           type="button"
                           onClick={() => setEditingGroupId(null)}
                           aria-label="Cancelar edição"
-                          className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+                          className="shrink-0 rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -450,7 +450,7 @@ export function GroupsConfigView({
               {/* Add Item Input */}
               <form
                 onSubmit={handleCreateItemSubmit}
-                className="border-b border-slate-200 bg-slate-50/50 px-5 py-3.5 sm:px-6"
+                className="border-b border-slate-200 bg-slate-50/50 px-4 py-3.5 sm:px-6"
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <input
@@ -503,7 +503,7 @@ export function GroupsConfigView({
                     return (
                       <div
                         key={item.id}
-                        className={`flex items-center justify-between gap-3 px-5 py-3 transition-colors sm:px-6 ${
+                        className={`flex flex-col gap-2 px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 ${
                           item.visible ? 'bg-white hover:bg-slate-50/70' : 'bg-slate-50/60 hover:bg-slate-100/60'
                         }`}
                       >
@@ -548,7 +548,7 @@ export function GroupsConfigView({
                         ) : (
                           <>
                             {/* Left: Visibility Toggle + Uniform Item Text */}
-                            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+                            <div className="flex min-w-0 flex-1 items-center gap-3">
                               <button
                                 type="button"
                                 role="switch"
@@ -559,7 +559,7 @@ export function GroupsConfigView({
                                     ? `Ocultar "${item.title}" da fila principal`
                                     : `Mostrar "${item.title}" na fila principal`
                                 }
-                                className={`inline-flex h-8 w-24 shrink-0 items-center justify-center gap-1.5 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                                className={`inline-flex h-8 w-20 shrink-0 items-center justify-center gap-1.5 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:w-24 ${
                                   item.visible
                                     ? 'border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100'
                                     : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-700'
@@ -595,7 +595,7 @@ export function GroupsConfigView({
                             </div>
 
                             {/* Right: Uniform Order & Edit Controls */}
-                            <div className="flex shrink-0 items-center gap-1">
+                            <div className="flex shrink-0 items-center justify-end gap-1 sm:justify-normal">
                               {item.completed && (
                                 <span className="mr-2 text-xs text-emerald-700 font-medium">
                                   Concluído

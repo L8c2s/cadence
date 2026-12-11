@@ -314,7 +314,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F8F9FB] text-slate-900">
       {/* Clean Three-Zone Top Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-8 sm:px-6 sm:py-3.5 lg:px-8">
           {/* Zone 1: Single-line Wordmark */}
           <a
             href="#queue"
@@ -322,13 +322,13 @@ export default function App() {
               e.preventDefault();
               setActiveView('queue');
             }}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 sm:text-lg"
           >
             Cadence
           </a>
 
           {/* Zone 2: Clean Single-Line Navigation Links */}
-          <nav className="flex items-center gap-6 text-sm font-medium">
+          <nav className="flex items-center gap-3 text-xs font-medium sm:gap-6 sm:text-sm">
             <button
               type="button"
               onClick={() => setActiveView('queue')}
@@ -338,7 +338,8 @@ export default function App() {
                   : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
-              Fila Principal
+              <span className="sm:hidden">Fila</span>
+              <span className="hidden sm:inline">Fila Principal</span>
             </button>
             <button
               type="button"
@@ -365,10 +366,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsQuickAddOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 whitespace-nowrap shrink-0 sm:px-4 sm:text-sm"
+              aria-label="Adicionar item"
+              className="inline-flex items-center gap-1 rounded-lg bg-blue-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 whitespace-nowrap shrink-0 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm"
             >
-              <Plus className="h-4 w-4" />
-              <span>Adicionar item</span>
+              <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <span className="sm:hidden">Item</span>
+              <span className="hidden sm:inline">Adicionar item</span>
             </button>
           </div>
         </div>
